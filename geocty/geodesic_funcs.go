@@ -6,7 +6,7 @@ import (
 	"time"
 
 	geodesic "github.com/natemcintosh/geographiclib-go"
-	timecty "github.com/tsarna/time-cty-funcs"
+	timecty "github.com/tsarna/ctyx/timecty"
 	"github.com/zclconf/go-cty/cty"
 	"github.com/zclconf/go-cty/cty/function"
 	"github.com/zclconf/go-cty/cty/gocty"

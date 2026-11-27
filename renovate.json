@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "One PR for all Go dependency bumps. Nine separate repos meant nine PRs, nine releases and nine requires to bump downstream for a single go-cty change; one module makes that one PR, and grouping keeps it that way as the dependency list grows. Scoped to gomod so the github-actions manager is left alone -- it keeps the ci-shared pin in .github/workflows/ci.yml current from that line's trailing version comment, and must stay its own automergeable PR.",
+      "matchManagers": ["gomod"],
+      "groupName": "go dependencies"
+    }
+  ]
+}

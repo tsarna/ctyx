@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/tsarna/go2cty2go"
-	richcty "github.com/tsarna/rich-cty-types"
+	"github.com/tsarna/ctyx/go2cty2go"
+	richcty "github.com/tsarna/ctyx/richcty"
 	"github.com/zclconf/go-cty/cty"
 )
 
