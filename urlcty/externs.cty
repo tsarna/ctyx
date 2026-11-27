@@ -3,7 +3,7 @@
 namespace url
 
 // The URL functions whose real signature their cty metadata cannot express, provided in
-// Go by url-cty-funcs (GetURLFunctions). Signatures only — never compiled, nothing here
+// Go by urlcty (GetURLFunctions). Signatures only — never compiled, nothing here
 // is callable.
 //
 // Only three are declared. url::parse, url::query_decode, and url::decode take a concrete

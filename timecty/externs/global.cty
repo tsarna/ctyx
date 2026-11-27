@@ -1,6 +1,6 @@
 //functy:extern
 
-// The `duration` constructor, provided in Go by time-cty-funcs (GetTimeFunctions).
+// The `duration` constructor, provided in Go by timecty (GetTimeFunctions).
 // Signatures only — never compiled, nothing here is callable.
 //
 // It is the one function in this package with no namespace: it constructs the

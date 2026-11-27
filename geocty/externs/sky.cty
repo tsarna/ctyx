@@ -2,7 +2,7 @@
 
 namespace sky
 
-// The solar-event and celestial-position functions, provided in Go by geo-cty-funcs
+// The solar-event and celestial-position functions, provided in Go by geocty
 // (GetGeoFunctions). Signatures only — never compiled, nothing here is callable.
 //
 // Each takes an optional time (defaulting to now) faked with a variadic, which cty can

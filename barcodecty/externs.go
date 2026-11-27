@@ -7,7 +7,7 @@ var externsCty []byte
 
 // ExternsFilename is the name reported for the embedded declarations in
 // diagnostics.
-const ExternsFilename = "barcode-cty-func/externs.cty"
+const ExternsFilename = "ctyx/barcodecty/externs.cty"
 
 // Externs returns the functy `//functy:extern` declaration for the function
 // GetBarcodeFunctions provides: its real signature, which its cty metadata cannot

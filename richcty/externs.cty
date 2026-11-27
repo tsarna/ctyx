@@ -1,6 +1,6 @@
 //functy:extern
 
-// Generic capability functions, provided in Go by rich-cty-types
+// Generic capability functions, provided in Go by richcty
 // (GetGenericFunctions). This file declares their signatures only — it is never
 // compiled, and nothing here is callable.
 //

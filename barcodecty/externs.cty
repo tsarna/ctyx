@@ -1,6 +1,6 @@
 //functy:extern
 
-// The barcode function, provided in Go by barcode-cty-func (GetBarcodeFunctions). This
+// The barcode function, provided in Go by barcodecty (GetBarcodeFunctions). This
 // file declares its signature only — it is never compiled, and nothing here is
 // callable.
 //

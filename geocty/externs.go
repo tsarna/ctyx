@@ -48,7 +48,7 @@ func Externs() map[string][]byte {
 		if err != nil {
 			panic("geocty: embedded extern unreadable: " + err.Error())
 		}
-		out[path.Join("geo-cty-funcs", name)] = src
+		out[path.Join("ctyx/geocty", name)] = src
 	}
 	return out
 }

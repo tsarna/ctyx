@@ -7,7 +7,7 @@ var externsCty []byte
 
 // ExternsFilename is the name reported for the embedded declarations in
 // diagnostics.
-const ExternsFilename = "sqid-cty-funcs/externs.cty"
+const ExternsFilename = "ctyx/sqidcty/externs.cty"
 
 // Externs returns the functy `//functy:extern` declarations for the sqid functions:
 // their real signatures, which their cty metadata cannot express.

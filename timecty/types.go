@@ -9,14 +9,14 @@ import (
 	"github.com/zclconf/go-cty/cty"
 )
 
-// Timestamp wraps a time.Time so it can implement the rich-cty-types
+// Timestamp wraps a time.Time so it can implement the richcty
 // Stringable and Gettable interfaces. Embedding forwards time.Time's methods
 // (Format, Year, Equal, etc.) so callers can use them directly.
 type Timestamp struct {
 	time.Time
 }
 
-// Duration wraps a time.Duration so it can implement the rich-cty-types
+// Duration wraps a time.Duration so it can implement the richcty
 // Stringable and Gettable interfaces.
 type Duration struct {
 	time.Duration
@@ -50,7 +50,7 @@ var TimeCapsuleType = cty.CapsuleWithOps("time", reflect.TypeOf(Timestamp{}), &c
 // DurationCapsuleType is a cty capsule type wrapping Duration.
 // Supports equality (==, !=) via Equals/RawEquals.
 // Note: ordering operators (<, >, etc.) are not available for capsule types
-// in go-cty — use get(d, unit) (via rich-cty-types) to extract a numeric
+// in go-cty — use get(d, unit) (via richcty) to extract a numeric
 // value and compare that instead.
 var DurationCapsuleType = cty.CapsuleWithOps("duration", reflect.TypeOf(Duration{}), &cty.CapsuleOps{
 	Equals: func(a, b any) cty.Value {
@@ -99,7 +99,7 @@ func GetDuration(val cty.Value) (time.Duration, error) {
 	return val.EncapsulatedValue().(*Duration).Duration, nil
 }
 
-// --- rich-cty-types: Stringable ---
+// --- richcty: Stringable ---
 
 // ToString formats the timestamp as RFC3339Nano. This is lossless for times
 // with sub-second precision and identical to RFC3339 for whole-second times.
@@ -113,7 +113,7 @@ func (d *Duration) ToString(_ context.Context) (string, error) {
 	return d.Duration.String(), nil
 }
 
-// --- rich-cty-types: Gettable ---
+// --- richcty: Gettable ---
 
 // Get extracts a named calendar field from the timestamp in its stored timezone.
 // Valid parts: year, month, day, hour, minute, second, nanosecond, weekday

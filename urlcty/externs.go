@@ -7,7 +7,7 @@ var externsCty []byte
 
 // ExternsFilename is the name reported for the embedded declarations in
 // diagnostics.
-const ExternsFilename = "url-cty-funcs/externs.cty"
+const ExternsFilename = "ctyx/urlcty/externs.cty"
 
 // Externs returns the functy `//functy:extern` declarations for the three URL functions
 // whose real signature their cty metadata cannot express: their bytes, which this package

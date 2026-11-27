@@ -7,7 +7,7 @@ var externsCty []byte
 
 // ExternsFilename is the name reported for the embedded declarations in
 // diagnostics.
-const ExternsFilename = "bytes-cty-type/externs.cty"
+const ExternsFilename = "ctyx/bytescty/externs.cty"
 
 // Externs returns the functy `//functy:extern` declarations for the functions
 // GetBytesFunctions provides: their real signatures, which their cty metadata cannot

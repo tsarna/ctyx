@@ -2,7 +2,7 @@
 
 namespace duration
 
-// Duration functions, provided in Go by time-cty-funcs (GetTimeFunctions).
+// Duration functions, provided in Go by timecty (GetTimeFunctions).
 // Signatures only — never compiled, nothing here is callable.
 //
 // Only `format` is declared: cty cannot say that its second argument is optional and

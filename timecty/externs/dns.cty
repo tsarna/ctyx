@@ -2,7 +2,7 @@
 
 namespace dns
 
-// DNS zone-serial functions, provided in Go by time-cty-funcs (GetTimeFunctions).
+// DNS zone-serial functions, provided in Go by timecty (GetTimeFunctions).
 // Signatures only — never compiled, nothing here is callable.
 //
 // Both take a serial that may be a number *or* a string. cty has no union type, so

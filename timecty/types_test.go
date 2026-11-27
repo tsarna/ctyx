@@ -177,7 +177,7 @@ func TestDuration_Get_UnknownUnit_Error(t *testing.T) {
 	assert.Error(t, err)
 }
 
-// --- Integration: dispatch through rich-cty-types generic functions ---
+// --- Integration: dispatch through richcty generic functions ---
 
 func TestGenericTostring_Time(t *testing.T) {
 	ts := NewTimeCapsule(time.Date(2024, 1, 15, 10, 30, 45, 0, time.UTC))

@@ -1,6 +1,6 @@
 //functy:extern
 
-// The bytes functions, provided in Go by bytes-cty-type (GetBytesFunctions). This
+// The bytes functions, provided in Go by bytescty (GetBytesFunctions). This
 // file declares their signatures only — it is never compiled, and nothing here is
 // callable.
 //

@@ -2,7 +2,7 @@
 
 namespace time
 
-// Time functions, provided in Go by time-cty-funcs (GetTimeFunctions). This file
+// Time functions, provided in Go by timecty (GetTimeFunctions). This file
 // declares signatures only — it is never compiled, and nothing here is callable.
 //
 // It exists because cty cannot express what some of these functions really accept.

@@ -2,7 +2,7 @@
 
 namespace geo
 
-// The geographic, geodesic, and geometric functions, provided in Go by geo-cty-funcs
+// The geographic, geodesic, and geometric functions, provided in Go by geocty
 // (GetGeoFunctions). Signatures only — never compiled, nothing here is callable.
 //
 // Every function is declared, for one of two reasons. Some fake an optional or

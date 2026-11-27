@@ -47,7 +47,7 @@ func Externs() map[string][]byte {
 		if err != nil {
 			panic("timecty: embedded extern unreadable: " + err.Error())
 		}
-		out[path.Join("time-cty-funcs", name)] = src
+		out[path.Join("ctyx/timecty", name)] = src
 	}
 	return out
 }

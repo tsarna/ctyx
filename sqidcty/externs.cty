@@ -1,6 +1,6 @@
 //functy:extern
 
-// The sqid functions, provided in Go by sqid-cty-funcs (GetSqidFunctions). This file
+// The sqid functions, provided in Go by sqidcty (GetSqidFunctions). This file
 // declares their signatures only — it is never compiled, and nothing here is callable.
 //
 // It exists because cty cannot express what they accept. sqid()'s first argument is a
