@@ -5,9 +5,9 @@ import (
 	"image/png"
 	"testing"
 
-	bytescty "github.com/tsarna/ctyx/bytescty"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	bytescty "github.com/tsarna/ctyx/bytescty"
 	"github.com/zclconf/go-cty/cty"
 )
 

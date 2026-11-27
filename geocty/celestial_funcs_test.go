@@ -180,10 +180,10 @@ func TestSouthAzToNorthDeg(t *testing.T) {
 		inRad float64
 		want  float64
 	}{
-		{0, 180},             // south in suncalc → 180° from north
-		{math.Pi / 2, 270},   // west in suncalc → 270° from north
-		{math.Pi, 0},         // north in suncalc → 0° (or 360°)
-		{-math.Pi / 2, 90},   // east in suncalc → 90° from north
+		{0, 180},           // south in suncalc → 180° from north
+		{math.Pi / 2, 270}, // west in suncalc → 270° from north
+		{math.Pi, 0},       // north in suncalc → 0° (or 360°)
+		{-math.Pi / 2, 90}, // east in suncalc → 90° from north
 	}
 	for _, c := range cases {
 		got := southAzToNorthDeg(c.inRad)

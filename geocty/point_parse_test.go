@@ -156,9 +156,9 @@ func TestParseCoord_Errors(t *testing.T) {
 	}{
 		{"", axisLat},
 		{"not a number", axisLat},
-		{"37.7749 E", axisLat},   // E/W invalid for latitude
-		{"122.4194 N", axisLon},  // N/S invalid for longitude
-		{`37°46'60"N`, axisLat},  // minutes/seconds out of range
+		{"37.7749 E", axisLat},  // E/W invalid for latitude
+		{"122.4194 N", axisLon}, // N/S invalid for longitude
+		{`37°46'60"N`, axisLat}, // minutes/seconds out of range
 		{`37°60'29"N`, axisLat},
 		{"37 46", axisLat}, // too few whitespace fields
 	}
@@ -235,7 +235,7 @@ func TestParseCombinedCoord_Errors(t *testing.T) {
 	cases := []string{
 		"",
 		"not coordinates",
-		"37.7749",  // single value, no comma or split point
+		"37.7749", // single value, no comma or split point
 	}
 	for _, c := range cases {
 		if _, _, err := parseCombinedCoord(c); err == nil {
