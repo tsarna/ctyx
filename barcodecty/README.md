@@ -1,6 +1,4 @@
-# barcode-cty-func
-
-[![CI](https://github.com/tsarna/barcode-cty-func/actions/workflows/ci.yml/badge.svg)](https://github.com/tsarna/barcode-cty-func/actions/workflows/ci.yml)
+# barcodecty
 
 A Go module providing barcode image generation as a [go-cty](https://github.com/zclconf/go-cty) / HCL2 function. Supports 11 barcode formats and returns PNG images as `bytes` objects.
 
@@ -9,14 +7,14 @@ Backed by [github.com/boombuler/barcode](https://github.com/boombuler/barcode).
 ## Installation
 
 ```
-go get github.com/tsarna/barcode-cty-func
+go get github.com/tsarna/ctyx
 ```
 
 ## Usage
 
 ```go
 import (
-    barcodecty "github.com/tsarna/barcode-cty-func"
+    barcodecty "github.com/tsarna/ctyx/barcodecty"
     "github.com/zclconf/go-cty/cty/function"
 )
 
@@ -145,7 +143,3 @@ label = barcode("code39", "ITEM-42", {
 # data must be exactly 12 digits; check digit is computed and appended
 ean = barcode("ean13", ctx.payload.gtin12)
 ```
-
-## License
-
-[BSD 2-Clause](LICENSE)

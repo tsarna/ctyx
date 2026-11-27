@@ -9,7 +9,7 @@ go2cty2go provides improved conversion functions between Go's native types and t
 ## Installation
 
 ```bash
-go get github.com/tsarna/go2cty2go
+go get github.com/tsarna/ctyx
 ```
 
 ## Usage
@@ -19,7 +19,7 @@ package main
 
 import (
     "fmt"
-    "github.com/tsarna/go2cty2go"
+    "github.com/tsarna/ctyx/go2cty2go"
     "github.com/zclconf/go-cty/cty"
 )
 

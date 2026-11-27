@@ -1,8 +1,6 @@
-# rich-cty-types
+# richcty
 
 Generic capability interfaces, dispatcher functions, and `_ctx` / `_capsule` rich-object helpers for [go-cty](https://github.com/zclconf/go-cty).
-
-[![CI](https://github.com/tsarna/rich-cty-types/actions/workflows/ci.yml/badge.svg)](https://github.com/tsarna/rich-cty-types/actions/workflows/ci.yml)
 
 ## Overview
 
@@ -40,7 +38,7 @@ Embed `WatchableMixin` to get thread-safe `Watch` / `Unwatch` plus a `NotifyAll(
 ## Context (`_ctx`) helpers
 
 ```go
-import richcty "github.com/tsarna/rich-cty-types"
+import richcty "github.com/tsarna/ctyx/richcty"
 
 ctxVal := richcty.NewContextCapsule(ctx)              // cty.Value wrapping a context.Context
 ctx2, err := richcty.GetContextFromValue(ctxVal)      // round-trip
@@ -82,7 +80,7 @@ f, ok    := richcty.GetFloat32Attr(obj, "ratio")
 `GetGenericFunctions()` returns a ready-to-register map:
 
 ```go
-import richcty "github.com/tsarna/rich-cty-types"
+import richcty "github.com/tsarna/ctyx/richcty"
 
 evalCtx.Functions = map[string]function.Function{}
 for name, fn := range richcty.GetGenericFunctions() {
@@ -95,7 +93,3 @@ Provides: `call`, `get`, `set`, `increment`, `decrement`, `observe`, `tostring`,
 Most accept an optional leading `ctx` argument — e.g. `get(ctx, thing, default)` or just `get(thing, default)` (falls back to `context.Background()`).
 
 `tostring` and `length` fall through to `stdlib.MakeToFunc(cty.String)` / `stdlib.LengthFunc` for values that aren't `Stringable` / `Lengthable`, so they're safe drop-in replacements.
-
-## License
-
-BSD 2-Clause — see [LICENSE](LICENSE).

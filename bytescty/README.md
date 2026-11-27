@@ -1,8 +1,6 @@
-# bytes-cty-type
+# bytescty
 
 A [go-cty](https://github.com/zclconf/go-cty) capsule type for immutable byte slices with optional MIME content types, plus functions for encoding and decoding.
-
-[![CI](https://github.com/tsarna/bytes-cty-type/actions/workflows/ci.yml/badge.svg)](https://github.com/tsarna/bytes-cty-type/actions/workflows/ci.yml)
 
 ## Overview
 
@@ -40,12 +38,12 @@ bytescty.GetBytesFromCapsule(val cty.Value) (*Bytes, error)
 bytescty.GetBytesFromValue(val cty.Value) (*Bytes, error)
 ```
 
-`GetBytesFromValue` accepts a raw capsule, a bytes object, or any cty object with a `_capsule` attribute containing a `*Bytes` — it delegates to [rich-cty-types](https://github.com/tsarna/rich-cty-types) `GetCapsuleFromValue`.
+`GetBytesFromValue` accepts a raw capsule, a bytes object, or any cty object with a `_capsule` attribute containing a `*Bytes` — it delegates to [richcty](../richcty) `GetCapsuleFromValue`.
 
 ## Registration
 
 ```go
-import bytescty "github.com/tsarna/bytes-cty-type"
+import bytescty "github.com/tsarna/ctyx/bytescty"
 
 // Add all bytes functions to your eval context:
 for name, fn := range bytescty.GetBytesFunctions() {
@@ -53,17 +51,17 @@ for name, fn := range bytescty.GetBytesFunctions() {
 }
 ```
 
-### rich-cty-types integration
+### richcty integration
 
-The `Bytes` type implements the [rich-cty-types](https://github.com/tsarna/rich-cty-types) `Stringable` and `Lengthable` interfaces:
+The `Bytes` type implements the [richcty](../richcty) `Stringable` and `Lengthable` interfaces:
 
 - `tostring(b)` returns the raw bytes as a UTF-8 string.
 - `length(b)` returns the byte length.
 
 ```go
 import (
-    bytescty "github.com/tsarna/bytes-cty-type"
-    richcty  "github.com/tsarna/rich-cty-types"
+    bytescty "github.com/tsarna/ctyx/bytescty"
+    richcty  "github.com/tsarna/ctyx/richcty"
 )
 
 funcs := richcty.GetGenericFunctions()           // tostring, length, ...
@@ -122,11 +120,7 @@ base64decode("aGVsbG8=", "text/plain")         # bytes object
 # Re-wrap with different content type
 bytes(existing_bytes, "application/json")
 
-# With rich-cty-types generic functions
+# With richcty generic functions
 tostring(b)                                    # raw bytes as string
 length(b)                                      # byte count
 ```
-
-## License
-
-BSD 2-Clause — see [LICENSE](LICENSE).

@@ -1,18 +1,18 @@
-# rand-cty-funcs
+# randcty
 
 A Go module providing random number and list-sampling functions for use in [go-cty](https://github.com/zclconf/go-cty) / HCL2 evaluation contexts.
 
 ## Installation
 
 ```
-go get github.com/tsarna/rand-cty-funcs
+go get github.com/tsarna/ctyx
 ```
 
 ## Usage
 
 ```go
 import (
-    randcty "github.com/tsarna/rand-cty-funcs"
+    randcty "github.com/tsarna/ctyx/randcty"
     "github.com/zclconf/go-cty/cty/function"
 )
 

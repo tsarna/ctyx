@@ -1,4 +1,4 @@
-# sqid-cty-funcs
+# sqidcty
 
 A Go module providing [sqids](https://sqids.org) encode/decode functions for use in [go-cty](https://github.com/zclconf/go-cty) / HCL2 evaluation contexts.
 
@@ -7,14 +7,14 @@ Sqids are short, URL-safe IDs generated from numbers. They are reversible and ca
 ## Installation
 
 ```
-go get github.com/tsarna/sqid-cty-funcs
+go get github.com/tsarna/ctyx
 ```
 
 ## Usage
 
 ```go
 import (
-    sqidcty "github.com/tsarna/sqid-cty-funcs"
+    sqidcty "github.com/tsarna/ctyx/sqidcty"
     "github.com/zclconf/go-cty/cty/function"
 )
 

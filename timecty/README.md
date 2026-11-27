@@ -1,8 +1,6 @@
-# time-cty-funcs
+# timecty
 
 cty functions and types for dealing with time; mainly used in HCL2 templates.
-
-[![CI](https://github.com/tsarna/time-cty-funcs/actions/workflows/ci.yml/badge.svg)](https://github.com/tsarna/time-cty-funcs/actions/workflows/ci.yml)
 
 ## Overview
 
@@ -32,7 +30,7 @@ timecty.GetDuration(val cty.Value) (time.Duration, error)
 ## Registration
 
 ```go
-import timecty "github.com/tsarna/time-cty-funcs"
+import timecty "github.com/tsarna/ctyx/timecty"
 
 // Add all time functions to your eval context:
 for name, fn := range timecty.GetTimeFunctions() {
@@ -69,14 +67,14 @@ Parse a timestamp.
 
 This package does **not** import functy — the bytes are opaque here, and `embed` is stdlib. Functions absent from the declarations are absent deliberately: their cty metadata is complete, so an extern would only be a second place for the same facts to drift.
 
-### rich-cty-types integration
+### richcty integration
 
-The `time` and `duration` capsule types implement the [rich-cty-types](https://github.com/tsarna/rich-cty-types) `Stringable` and `Gettable` interfaces. To expose the generic `tostring` and `get` functions in your eval context, merge them in:
+The `time` and `duration` capsule types implement the [richcty](../richcty) `Stringable` and `Gettable` interfaces. To expose the generic `tostring` and `get` functions in your eval context, merge them in:
 
 ```go
 import (
-    timecty "github.com/tsarna/time-cty-funcs"
-    richcty "github.com/tsarna/rich-cty-types"
+    timecty "github.com/tsarna/ctyx/timecty"
+    richcty "github.com/tsarna/ctyx/richcty"
 )
 
 funcs := richcty.GetGenericFunctions()       // tostring, get, length, ...
@@ -182,7 +180,7 @@ PT0.5S         # 500 milliseconds
 | `time::zone(t)` | `(time) → string` | Stored timezone name |
 | `time::in_zone(t, tz)` | `(time, string) → time` | Re-express `t` in given IANA timezone |
 
-Calendar fields (`year`, `month`, `day`, `hour`, `minute`, `second`, `nanosecond`, `weekday`, `yearday`, `isoweek`, `isoyear`) are extracted via the rich-cty-types generic `get(t, part)` function — see [rich-cty-types integration](#rich-cty-types-integration).
+Calendar fields (`year`, `month`, `day`, `hour`, `minute`, `second`, `nanosecond`, `weekday`, `yearday`, `isoweek`, `isoyear`) are extracted via the richcty generic `get(t, part)` function — see [richcty integration](#richcty-integration).
 
 ### Timestamp — Comparison
 
@@ -209,7 +207,7 @@ go-cty v1.18 does not support ordering operators for capsule types. Use these fu
 
 ### Duration — Arithmetic
 
-Duration in a given unit is extracted via the rich-cty-types generic `get(d, unit)` function — see [rich-cty-types integration](#rich-cty-types-integration).
+Duration in a given unit is extracted via the richcty generic `get(d, unit)` function — see [richcty integration](#richcty-integration).
 
 | Function | Signature | Description |
 |----------|-----------|-------------|
@@ -257,16 +255,16 @@ time::sub(deadline, duration(30, "m"))      # → time
 
 # Duration
 time::since(start_time)
-get(time::since(start_time), "s")               # float seconds (requires rich-cty-types)
+get(time::since(start_time), "s")               # float seconds (requires richcty)
 duration::format(time::since(start_time))         # "5m32s"
 duration::format(time::since(start_time), "iso")  # "PT5M32S"
-tostring(time::since(start_time))               # "5m32s" (requires rich-cty-types)
+tostring(time::since(start_time))               # "5m32s" (requires richcty)
 
 # Comparison
 duration::gt(time::since(last_seen), duration(24, "h"))
 time::before(expires_at, time::now("UTC"))
 
-# Calendar field extraction (requires rich-cty-types)
+# Calendar field extraction (requires richcty)
 get(time::now("UTC"), "year")                   # 2024
 get(time::now("UTC"), "weekday")                # 0=Sun ... 6=Sat
 
@@ -284,7 +282,3 @@ dns::next_zone_serial(2026012300)                # → 2026012301
 dns::next_zone_serial(old_serial, time::now("UTC"))    # → next serial for today
 dns::parse_zone_serial(2026012307)               # → 2026-01-23 00:00:00 UTC
 ```
-
-## License
-
-BSD 2-Clause — see [LICENSE](LICENSE).

@@ -1,8 +1,6 @@
-# url-cty-funcs
+# urlcty
 
 cty types and functions for working with URLs; mainly used in HCL2 templates.
-
-[![CI](https://github.com/tsarna/url-cty-funcs/actions/workflows/ci.yml/badge.svg)](https://github.com/tsarna/url-cty-funcs/actions/workflows/ci.yml)
 
 ## Overview
 
@@ -11,14 +9,14 @@ This module provides a [go-cty](https://github.com/zclconf/go-cty) capsule type 
 ## Installation
 
 ```
-go get github.com/tsarna/url-cty-funcs
+go get github.com/tsarna/ctyx
 ```
 
 ## Usage
 
 ```go
 import (
-    urlcty "github.com/tsarna/url-cty-funcs"
+    urlcty "github.com/tsarna/ctyx/urlcty"
 )
 
 // Register all URL functions in an HCL eval context
@@ -66,7 +64,7 @@ urlcty.BuildURLObject(u *url.URL) cty.Value
 
 ### Generic operation support
 
-`*URLWrapper` implements the `Stringable` and `Gettable` interfaces from [rich-cty-types](https://github.com/tsarna/rich-cty-types), enabling:
+`*URLWrapper` implements the `Stringable` and `Gettable` interfaces from [richcty](../richcty), enabling:
 
 - `tostring(u)` → canonical URL string
 - `get(u, "query_param", key)` → `list(string)` of values for the named query parameter
@@ -148,7 +146,3 @@ url::decode("hello+world")  # "hello world"
 # Round-trip via tostring
 tostring(url::parse("https://example.com/path"))  # "https://example.com/path"
 ```
-
-## License
-
-BSD 2-Clause — see [LICENSE](LICENSE).

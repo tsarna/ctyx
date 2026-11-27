@@ -1,4 +1,4 @@
-# geo-cty-funcs
+# geocty
 
 A Go module providing geographic, solar/astronomical, geodesic, and geometric
 functions for use in [go-cty](https://github.com/zclconf/go-cty) / HCL2
@@ -7,14 +7,14 @@ evaluation contexts.
 ## Installation
 
 ```
-go get github.com/tsarna/geo-cty-funcs
+go get github.com/tsarna/ctyx
 ```
 
 ## Usage
 
 ```go
 import (
-    geocty "github.com/tsarna/geo-cty-funcs"
+    geocty "github.com/tsarna/ctyx/geocty"
     "github.com/zclconf/go-cty/cty/function"
 )
 
@@ -279,5 +279,5 @@ Each line must have at least 2 points.
 ## Notes
 
 - All distances are in meters; all bearings and angles are in degrees.
-- Solar functions return time capsules from [time-cty-funcs](https://github.com/tsarna/time-cty-funcs) and accept duration/time capsules as arguments.
+- Solar functions return time capsules from [timecty](../timecty) and accept duration/time capsules as arguments.
 - Geodesic functions use the WGS-84 ellipsoid model for high accuracy.
