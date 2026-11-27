@@ -11,6 +11,8 @@ versions belonged to modules that no longer exist.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-27
+
 ### Added
 
 - Initial release as a single module. `ctyx` merges nine previously separate
