@@ -14,6 +14,16 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+      # gofmt -l exits 0 even when it names files, so a bare `gofmt -l .` would
+      # report nothing and pass forever. Test its output, not its status.
+      - name: Format
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "::error::gofmt would rewrite these files; run gofmt -w on them:"
+            echo "$unformatted"
+            exit 1
+          fi
       - name: Build
         run: go build ./...
       - name: Test
