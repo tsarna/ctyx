@@ -11,6 +11,8 @@ versions belonged to modules that no longer exist.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-11-28
+
 ### Added
 
 - **`envcty`** — process environment variables as a cty `map(string)` keyed by
