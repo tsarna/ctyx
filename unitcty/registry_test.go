@@ -54,37 +54,37 @@ func TestAddAcrossCalls(t *testing.T) {
 func TestFrozenAfterNamespace(t *testing.T) {
 	r := Stock()
 	r.Namespace()
-	assert.Error(t, r.Add(Scaled("billing_month", "mo", "time", 730*3600)))
+	assert.Error(t, r.Add(Scaled("fortnight", "fn", "time", 14*86400)))
 }
 
 func TestFrozenAfterFunctions(t *testing.T) {
 	r := Stock()
 	r.Functions()
-	assert.Error(t, r.Add(Scaled("billing_month", "mo", "time", 730*3600)))
+	assert.Error(t, r.Add(Scaled("fortnight", "fn", "time", 14*86400)))
 }
 
 func TestEmptyRegistryNamespace(t *testing.T) {
 	assert.True(t, NewRegistry().Namespace().RawEquals(cty.EmptyObjectVal))
 }
 
-// The worked example: the cloud vendors' 730-hour month, added to the stock time
-// dimension, converts against every stock time unit.
+// A host unit added to a stock dimension converts against every stock unit of it.
 func TestHostUnitInStockDimension(t *testing.T) {
 	r := Stock()
-	require.NoError(t, r.Add(Scaled("billing_month", "mo", "time", 730*3600)))
+	require.NoError(t, r.Add(Scaled("fortnight", "fn", "time", 14*86400), Scaled("work_week", "wk", "time", 5*86400)))
 
-	bm, _ := r.Lookup("billing_month")
-	hour, _ := r.Lookup("hour")
-	got, err := Convert(1, bm, hour)
+	fn, _ := r.Lookup("fortnight")
+	day, _ := r.Lookup("day")
+	got, err := Convert(1, fn, day)
 	require.NoError(t, err)
-	assert.InDelta(t, 730, got, 1e-9)
+	assert.InDelta(t, 14, got, 1e-9)
 
-	// "mo" is now average_month's symbol too, so it no longer names either.
-	_, err = r.Resolve("mo")
+	// "wk" is now week's symbol too, so it no longer names either.
+	_, err = r.Resolve("wk")
 	assert.ErrorContains(t, err, "ambiguous")
-	u, err := r.Resolve("billing_month")
+	ww, _ := r.Lookup("work_week")
+	u, err := r.Resolve("work_week")
 	require.NoError(t, err)
-	assert.Same(t, bm, u)
+	assert.Same(t, ww, u)
 }
 
 func TestHostDimension(t *testing.T) {

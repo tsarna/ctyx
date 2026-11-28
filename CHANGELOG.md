@@ -14,7 +14,7 @@ versions belonged to modules that no longer exist.
 ### Added
 
 - **`unitcty`** — units of measure and conversion. A `Registry` of units, with
-  `Stock()` providing the 142-unit catalogue across 15 dimensions. `Namespace()`
+  `Stock()` providing the 143-unit catalogue across 15 dimensions. `Namespace()`
   builds the `units` object of `unit` capsules, and `Functions()` provides `unit()`,
   `unit::convert`, `unit::dimension`, `unit::compatible`, `unit::symbol`,
   `unit::name` and `unit::all`. Hosts add their own units with `Add`, using

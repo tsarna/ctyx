@@ -16,7 +16,7 @@ func TestStockIsValid(t *testing.T) {
 func TestStockIsFresh(t *testing.T) {
 	a := Stock()
 	a.Namespace()
-	assert.NoError(t, Stock().Add(Scaled("billing_month", "mo", "time", 730*3600)),
+	assert.NoError(t, Stock().Add(Scaled("fortnight", "fn", "time", 14*86400)),
 		"freezing one Stock() must not freeze the next")
 }
 
@@ -85,6 +85,7 @@ func TestStockFactors(t *testing.T) {
 		"short_ton": 907.18474, "long_ton": 1016.0469088, "metric_ton": 1000,
 		"rankine": 5.0 / 9,
 		"day":     86400, "week": 604800, "average_month": 2629800, "average_year": 31557600,
+		"billing_month":      2628000,
 		"kilometer_per_hour": 1 / 3.6, "mile_per_hour": 0.44704, "knot": 1852.0 / 3600,
 		"calorie": 4.184, "kilocalorie": 4184, "kilowatt_hour": 3.6e6, "btu": 1055.05585262,
 		"horsepower": 745.6998715822702, "metric_horsepower": 735.49875,
@@ -161,6 +162,7 @@ func TestConvert(t *testing.T) {
 		{7.84, "liter_per_100_kilometer", "mile_per_gallon", 30, 0.02},
 		{1, "average_month", "hour", 730.5, 1e-9},
 		{12, "average_month", "average_year", 1, 1e-15},
+		{1, "billing_month", "hour", 730, 1e-9},
 		{3.6, "kilometer_per_hour", "meter_per_second", 1, 0},
 		{1, "knot", "kilometer_per_hour", 1.852, 1e-12},
 		{180, "degree", "radian", math.Pi, 1e-15},

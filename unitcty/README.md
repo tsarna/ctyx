@@ -102,7 +102,7 @@ catalogue below marks the canonical unit of each dimension in **bold**.
 
 ```go
 r := unitcty.Stock()
-err := r.Add(unitcty.Scaled("billing_month", "mo", "time", 730*3600))
+err := r.Add(unitcty.Scaled("fortnight", "fn", "time", 14*86400))
 ```
 
 A host can also add a new dimension. Its first unit must be the canonical one,
@@ -132,7 +132,7 @@ From Go, `Convert(n, from, to)` and `Compatible(a, b)` work on `*Unit`.
 
 ## Stock catalogue
 
-There are 142 units in 15 dimensions. Factors use international definitions
+There are 143 units in 15 dimensions. Factors use international definitions
 (1 mile = 1609.344 m, 1 foot = 0.3048 m, 1 pound = 0.45359237 kg) and are exact
 wherever the decimal value is.
 
@@ -143,7 +143,7 @@ wherever the decimal value is.
 | `volume` | `milliliter`, `liter`, `cubic_millimeter`, `cubic_centimeter`, **`cubic_meter`**, `cubic_inch`, `cubic_foot`, `cubic_yard`, `teaspoon`, `tablespoon`, `fluid_ounce`, `cup`, `pint`, `quart`, `gallon`, `imperial_fluid_ounce`, `imperial_pint`, `imperial_gallon` |
 | `mass` | `milligram`, `gram`, **`kilogram`**, `ounce`, `pound`, `stone`, `metric_ton`, `short_ton`, `long_ton` |
 | `temperature` | **`kelvin`**, `celsius`, `fahrenheit`, `rankine` |
-| `time` | `nanosecond`, `microsecond`, `millisecond`, **`second`**, `minute`, `hour`, `day`, `week`, `average_month`, `average_year` |
+| `time` | `nanosecond`, `microsecond`, `millisecond`, **`second`**, `minute`, `hour`, `day`, `week`, `average_month`, `average_year`, `billing_month` |
 | `speed` | **`meter_per_second`**, `kilometer_per_hour`, `mile_per_hour`, `foot_per_second`, `knot` |
 | `energy` | **`joule`**, `kilojoule`, `calorie`, `kilocalorie`, `watt_hour`, `kilowatt_hour`, `megawatt_hour`, `btu` |
 | `power` | `milliwatt`, **`watt`**, `kilowatt`, `megawatt`, `horsepower`, `metric_horsepower` |
@@ -163,8 +163,8 @@ Naming rules:
   365.25 days and a twelfth of that, 30.4375 days. They are for rates and
   estimates, never for calendar arithmetic, which is what `time::add_months` is
   for. Cloud vendors bill a month as 730 hours, which is 30 minutes shorter than
-  `average_month`. A host that needs to match a vendor's estimate registers
-  that convention itself, like the `billing_month` example above.
+  `average_month`. `billing_month` is that 730-hour month, for matching a
+  vendor's estimate.
 - **US customary is the bare name, and the imperial unit is prefixed:**
   `gallon` and `imperial_gallon`. `gallon`, `pint`, `quart`, `cup` and
   `fluid_ounce` also have `us_` aliases. `cup` is the 8 US fl oz customary cup,

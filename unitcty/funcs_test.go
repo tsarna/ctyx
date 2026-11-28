@@ -152,13 +152,13 @@ func TestAllFunc(t *testing.T) {
 // built after it was added.
 func TestHostUnitThroughFunctions(t *testing.T) {
 	r := Stock()
-	require.NoError(t, r.Add(Scaled("billing_month", "mo", "time", 730*3600)))
+	require.NoError(t, r.Add(Scaled("fortnight", "fn", "time", 14*86400), Scaled("work_week", "wk", "time", 5*86400)))
 	units, funcs := r.Namespace(), r.Functions()
 
-	v, err := funcs["unit::convert"].Call([]cty.Value{cty.NumberIntVal(1), units.GetAttr("billing_month"), units.GetAttr("hour")})
+	v, err := funcs["unit::convert"].Call([]cty.Value{cty.NumberIntVal(1), units.GetAttr("fortnight"), units.GetAttr("day")})
 	require.NoError(t, err)
-	assert.InDelta(t, 730.0, num(v), 1e-9)
+	assert.InDelta(t, 14.0, num(v), 1e-9)
 
-	_, err = funcs["unit"].Call([]cty.Value{cty.StringVal("mo")})
+	_, err = funcs["unit"].Call([]cty.Value{cty.StringVal("wk")})
 	assert.ErrorContains(t, err, "ambiguous")
 }

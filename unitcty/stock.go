@@ -186,10 +186,14 @@ func timeDefs() []Def {
 				"To turn an hourly rate into a monthly one, convert the *span* and multiply by the rate:\n\n"+
 				"```hcl\n0.042 * unit::convert(1, units.average_month, units.hour)   # → 30.68\n```\n\n"+
 				"`unit::convert(1, from, to)` is how many `to` there are in one `from`, which is the multiplier a rate wants. Converting the rate itself needs the arguments backwards, because a rate's time unit is in its denominator.\n\n"+
-				"Cloud vendors bill a month as 730 hours (365 ÷ 12 days), 30 minutes shorter than this. To reproduce a vendor's estimate, a host registers that convention as its own unit.\n\n"+
+				"Cloud vendors bill a month as 730 hours (365 ÷ 12 days), 30 minutes shorter than this. To reproduce a vendor's estimate, use `billing_month`.\n\n"+
 				timeEstimates),
 		withDoc(scaled("average_year", "yr", d, averageYear, "Julian year, 365.25 days"),
 			"The Julian year, 365.25 days (31 557 600 s) exactly: the annum of ISO 80000-3 and the IAU.\n\n"+timeEstimates),
+		withDoc(scaled("billing_month", "bmo", d, 730*3600, "Billing month, 730 hours (365 ÷ 12 days)"),
+			"The month cloud vendors bill by: 730 hours, a twelfth of a 365-day year, 30 minutes shorter than `average_month`. Use it to reproduce a vendor's monthly estimate from an hourly price:\n\n"+
+				"```hcl\n0.042 * unit::convert(1, units.billing_month, units.hour)   # → 30.66\n```\n\n"+
+				timeEstimates),
 	}
 }
 
