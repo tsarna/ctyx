@@ -2,6 +2,7 @@ package unitcty
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/zclconf/go-cty/cty"
@@ -111,9 +112,19 @@ func (r *Registry) convertFunc() function.Function {
 			if err != nil {
 				return cty.NilVal, err
 			}
-			return cty.NumberFloatVal(out), nil
+			return decimalNumber(out), nil
 		},
 	})
+}
+
+// decimalNumber is the cty number of f's shortest decimal form, so a result of
+// float64(0.0254) equals the literal 0.0254 rather than the binary fraction nearest it.
+func decimalNumber(f float64) cty.Value {
+	v, err := cty.ParseNumberVal(strconv.FormatFloat(f, 'g', -1, 64))
+	if err != nil {
+		return cty.NumberFloatVal(f)
+	}
+	return v
 }
 
 func (r *Registry) unitStringFunc(desc string, get func(*Unit) string) function.Function {

@@ -92,6 +92,11 @@ func TestConvertFunc(t *testing.T) {
 	got = f.call(t, "unit::convert", cty.NumberIntVal(1), cty.StringVal("mile"), cty.StringVal("km"))
 	assert.InDelta(t, 1.609344, num(got), 1e-12)
 
+	// Results equal the decimal literal a config would compare them with.
+	got = f.call(t, "unit::convert", cty.NumberIntVal(1), f.u("inch"), f.u("meter"))
+	want, _ := cty.ParseNumberVal("0.0254")
+	assert.True(t, got.Equals(want).True(), "got %s", got.AsBigFloat().String())
+
 	assert.ErrorContains(t,
 		f.callErr("unit::convert", cty.NumberIntVal(1), f.u("meter"), f.u("celsius")),
 		"cannot convert meter (length) to celsius (temperature)")
