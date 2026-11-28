@@ -11,6 +11,13 @@ versions belonged to modules that no longer exist.
 
 ## [Unreleased]
 
+### Added
+
+- **`envcty`** — process environment variables as a cty `map(string)` keyed by
+  their real names: `Map()` reads `os.Environ()`, `MapFrom(environ)` an
+  environment you supply. It replaces the identical copies in vinculum
+  (`hclutil.EnvObject`) and dxfs (`config.envMap`).
+
 ## [0.7.0] - 2026-11-27
 
 ### Added
