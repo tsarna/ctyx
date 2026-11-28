@@ -11,6 +11,8 @@ versions belonged to modules that no longer exist.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-28
+
 ### Added
 
 - **`unitcty`** — units of measure and conversion. A `Registry` of units, with
