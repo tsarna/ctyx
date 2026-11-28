@@ -1,0 +1,48 @@
+//functy:extern
+
+namespace unit
+
+// The unit functions, provided in Go by unitcty (Registry.Functions). This file
+// declares their signatures only — it is never compiled, and nothing here is callable.
+//
+// Wherever a unit is expected, a string naming one — by attribute name or by symbol —
+// is accepted too, so that a unit carried in data needs no explicit unit() call. cty
+// has no union type and can only call such a parameter "dynamic"; each union is
+// declared below as one form per arm. Prefer the unit form in hand-written config:
+// `units.kilometre` is an error when the config loads, `"kilometre"` only when the
+// call runs.
+//
+// The bare unit() constructor is not here: its cty signature is complete.
+
+// Convert a number from one unit to another of the same dimension, through the
+// dimension's canonical unit. Units of different dimensions are an error.
+//
+// To find how many of one unit are in another — the multiplier a rate wants — convert
+// 1: unit::convert(1, units.average_month, units.hour) is 730.5.
+func convert(n: number, from: unit, to: unit) -> number
+func convert(n: number, from: string, to: unit) -> number
+func convert(n: number, from: unit, to: string) -> number
+func convert(n: number, from: string, to: string) -> number
+
+// The unit's dimension, such as "length" or "temperature".
+func dimension(u: unit) -> string
+func dimension(u: string) -> string
+
+// Whether two units measure the same dimension, so that one converts to the other.
+func compatible(a: unit, b: unit) -> bool
+func compatible(a: string, b: unit) -> bool
+func compatible(a: unit, b: string) -> bool
+func compatible(a: string, b: string) -> bool
+
+// The unit's symbol, such as "km"; the same as tostring().
+func symbol(u: unit) -> string
+func symbol(u: string) -> string
+
+// The unit's attribute name under units.*, the inverse of unit(). For an alias it is
+// the primary name: unit::name(units.us_gallon) is "gallon".
+func name(u: unit) -> string
+func name(u: string) -> string
+
+// Every registered unit, each once and in catalogue order — or only those of one
+// dimension, which must be a known one.
+func all(dimension?: string) -> list(unit)
