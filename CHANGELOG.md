@@ -11,6 +11,14 @@ versions belonged to modules that no longer exist.
 
 ## [Unreleased]
 
+### Added
+
+- **`httpstatuscty`** — the HTTP status codes as a cty value. `Object()` builds
+  an object of number constants named as in `net/http` without the `Status`
+  prefix (`OK`, `NotFound`, …) plus a `bycode` map from code to name; `ByCode()`
+  and `Codes()` provide the map and the Go table on their own. Does not import
+  `net/http`.
+
 ## [0.9.0] - 2026-11-28
 
 ### Added

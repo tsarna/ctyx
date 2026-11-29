@@ -7,7 +7,7 @@ and function sets for cty / HCL2 evaluation contexts.
 go get github.com/tsarna/ctyx
 ```
 
-One module, eleven packages. The module requires every package's dependencies,
+One module, twelve packages. The module requires every package's dependencies,
 but Go only builds what you import: take `ctyx/sqidcty` and nothing geographic
 is downloaded or compiled. All of them are small, pure-Go and dependency-free
 in their own right, which is why one module rather than several.
@@ -26,6 +26,7 @@ in their own right, which is why one module rather than several.
 | [`sqidcty`](sqidcty) | [sqids](https://sqids.org) encode and decode functions. |
 | [`barcodecty`](barcodecty) | Barcode image generation across 11 formats, returning PNG images as `bytes` objects. |
 | [`envcty`](envcty) | Process environment variables as a `map(string)` keyed by their real names, for an `env` variable in an eval context. |
+| [`httpstatuscty`](httpstatuscty) | The HTTP status codes as named number constants, plus a `bycode` map back from code to name, for an `http_status` variable in an eval context. |
 | [`unitcty`](unitcty) | A `unit` capsule type, a registry of units across 15 dimensions, a `units` namespace object, and `unit::convert` with its companion functions under `unit::`. |
 
 Each package has its own README with a full function reference. Only `bytescty`,
