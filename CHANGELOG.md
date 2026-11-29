@@ -11,6 +11,8 @@ versions belonged to modules that no longer exist.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-11-29
+
 ### Added
 
 - **`httpstatuscty`** — the HTTP status codes as a cty value. `Object()` builds
