@@ -4,7 +4,7 @@ go 1.25.8
 
 require (
 	github.com/boombuler/barcode v1.1.1
-	github.com/golang/geo v0.0.0-20261106073233-5e8d6967632a
+	github.com/golang/geo v0.0.0-20261208102222-444daa00578f
 	github.com/itchyny/timefmt-go v0.1.9
 	github.com/kixorz/suncalc v1.0.0
 	github.com/natemcintosh/geographiclib-go v0.1.0
