@@ -3,7 +3,7 @@ module github.com/tsarna/ctyx
 go 1.25.8
 
 require (
-	github.com/boombuler/barcode v1.1.1
+	github.com/boombuler/barcode v1.2.0
 	github.com/golang/geo v0.0.0-20261211231113-b8a198b3c317
 	github.com/itchyny/timefmt-go v0.1.9
 	github.com/kixorz/suncalc v1.0.0
